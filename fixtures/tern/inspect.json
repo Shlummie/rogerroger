@@ -1,0 +1,224 @@
+{
+  "sessions": [
+    {
+      "id": 3569117822977,
+      "name": "Default",
+      "shown": true,
+      "tabs": [
+        {
+          "id": 3633542332467,
+          "number": 1,
+          "name": "BUILDREP",
+          "shown": true,
+          "zoomed": false,
+          "blocks": [
+            {
+              "id": 3607772528717,
+              "title": "󰕥 DOCS: Draft plan for the report export",
+              "cwd": "C:\\Users\\user\\code\\inspectionreport2",
+              "program": "powershell.exe",
+              "args": [
+                "-NoLogo"
+              ],
+              "command": null,
+              "cols": 243,
+              "rows": 63,
+              "exited": null,
+              "keep_open": false,
+              "focused": true,
+              "live": true
+            }
+          ],
+          "splits": {
+            "Leaf": 3607772528717
+          }
+        },
+        {
+          "id": 3607772528732,
+          "number": 2,
+          "name": "CLEAN",
+          "shown": false,
+          "zoomed": false,
+          "blocks": [
+            {
+              "id": 3607772528731,
+              "title": "󰇅 TEMP: Clear old build caches",
+              "cwd": "C:\\Users\\user\\AppData\\Local\\Temp",
+              "program": "powershell.exe",
+              "args": [
+                "-NoLogo"
+              ],
+              "command": null,
+              "cols": 154,
+              "rows": 47,
+              "exited": null,
+              "keep_open": false,
+              "focused": true,
+              "live": true
+            }
+          ],
+          "splits": {
+            "Leaf": 3607772528731
+          }
+        },
+        {
+          "id": 3633542332514,
+          "number": 3,
+          "name": "dictate",
+          "shown": false,
+          "zoomed": false,
+          "blocks": [
+            {
+              "id": 3633542332513,
+              "title": "󰅍 PLAN: Build wake word voice prompt engine",
+              "cwd": "C:\\Users\\user\\code\\voicedictateomp",
+              "program": "powershell.exe",
+              "args": [
+                "-NoLogo"
+              ],
+              "command": null,
+              "cols": 243,
+              "rows": 63,
+              "exited": null,
+              "keep_open": false,
+              "focused": true,
+              "live": true
+            }
+          ],
+          "splits": {
+            "Leaf": 3633542332513
+          }
+        }
+      ]
+    }
+  ],
+  "detached": [],
+  "panes": [
+    {
+      "pane": 3607772528717,
+      "program": "powershell.exe",
+      "args": [
+        "-NoLogo"
+      ],
+      "cwd": "C:\\Users\\user\\code\\inspectionreport2",
+      "cols": 243,
+      "rows": 63,
+      "width": 1944,
+      "height": 1008,
+      "exited": null,
+      "identity": {
+        "hops": [
+          {
+            "principal": "user",
+            "method": "local",
+            "from": "",
+            "host": "PC",
+            "user": "user"
+          }
+        ]
+      },
+      "keep_open": false,
+      "title": "󰕥 DOCS: Draft plan for the report export",
+      "followed": false,
+      "omp_session_file": "C:\\Users\\user\\.omp\\agent\\sessions\\-code-inspectionreport2\\2026-11-05T15-50-54-219Z_01a1ac67-ec0b-7439-86a7-2ab7818de9b7.jsonl",
+      "quiet_ms": 86072,
+      "working": false
+    },
+    {
+      "pane": 3607772528731,
+      "program": "powershell.exe",
+      "args": [
+        "-NoLogo"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp",
+      "cols": 154,
+      "rows": 47,
+      "width": 1232,
+      "height": 752,
+      "exited": null,
+      "identity": {
+        "hops": [
+          {
+            "principal": "user",
+            "method": "local",
+            "from": "",
+            "host": "PC",
+            "user": "user"
+          }
+        ]
+      },
+      "keep_open": false,
+      "title": "󰇅 TEMP: Clear old build caches",
+      "followed": false,
+      "omp_session_file": "C:\\Users\\user\\.omp\\agent\\sessions\\-tmp\\2026-11-05T01-04-50-976Z_01a1a93c-b720-7071-9686-86814e123b43.jsonl",
+      "quiet_ms": 52550965,
+      "working": false
+    },
+    {
+      "pane": 3633542332513,
+      "program": "powershell.exe",
+      "args": [
+        "-NoLogo"
+      ],
+      "cwd": "C:\\Users\\user\\code\\voicedictateomp",
+      "cols": 243,
+      "rows": 63,
+      "width": 1944,
+      "height": 1008,
+      "exited": null,
+      "identity": {
+        "hops": [
+          {
+            "principal": "user",
+            "method": "local",
+            "from": "",
+            "host": "PC",
+            "user": "user"
+          }
+        ]
+      },
+      "keep_open": false,
+      "title": "󰅍 PLAN: Build wake word voice prompt engine",
+      "followed": false,
+      "omp_session_file": "C:\\Users\\user\\.omp\\agent\\sessions\\-code-voicedictateomp\\2026-11-06T22-56-10-258Z_01a1b313-a012-7074-a682-33ea98c03148.jsonl",
+      "quiet_ms": 1111,
+      "working": true
+    }
+  ],
+  "clients": [
+    {
+      "conn": 31,
+      "window": "3",
+      "identity": {
+        "hops": [
+          {
+            "principal": "user",
+            "method": "local",
+            "from": "",
+            "host": "PC",
+            "user": "user"
+          }
+        ]
+      },
+      "kind": "cli",
+      "since": 1794258816983
+    },
+    {
+      "conn": 2,
+      "window": "3",
+      "identity": {
+        "hops": [
+          {
+            "principal": "user",
+            "method": "local",
+            "from": "",
+            "host": "PC",
+            "user": "user"
+          }
+        ]
+      },
+      "kind": "window",
+      "since": 1793852099644
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+tern capture BLOCK [--html|--ansi] [--scrollback] [--surfaces]
+
+BLOCK is an id, @focused, a title or a program name, as SESSION/BLOCK to
+look in one session. --json prints what a command found or did as JSON.
+
+--surfaces includes surface main-region text in text and HTML; ANSI stays raw.
+
+Every command works on one window's sessions: --window KEY's, else the
+window of the pane it runs in (its key is $TERN_WINDOW_KEY there), else
+the first window. `tern inspect` shows each window's key after its kind
+(window 2); the first window's key is empty: --window "".
+
+`tern help` lists every command; `tern COMMAND --help` shows one.

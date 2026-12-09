@@ -1,0 +1,12 @@
+tern move BLOCK below|above|left-of|right-of BLOCK
+tern move BLOCK tab N|new-tab
+
+BLOCK is an id, @focused, a title or a program name, as SESSION/BLOCK to
+look in one session. --json prints what a command found or did as JSON.
+
+Every command works on one window's sessions: --window KEY's, else the
+window of the pane it runs in (its key is $TERN_WINDOW_KEY there), else
+the first window. `tern inspect` shows each window's key after its kind
+(window 2); the first window's key is empty: --window "".
+
+`tern help` lists every command; `tern COMMAND --help` shows one.

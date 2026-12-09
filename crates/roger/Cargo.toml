@@ -1,0 +1,17 @@
+[package]
+name = "roger"
+description = "Roger Roger console tool: devices, listen, omp bridge install"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "roger"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+engine = { path = "../engine" }
+serde_json.workspace = true

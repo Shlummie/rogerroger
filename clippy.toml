@@ -1,0 +1,28 @@
+# Hard rule 1: no input injection, no focus or window manipulation, no clipboard.
+# Every crate root has #![deny(clippy::disallowed_methods)], so `cargo clippy` fails on any of these.
+# Paths are listed for the `windows` crate (0.62) and for `windows-sys` (0.61, pulled in by clap and others).
+# `allow-invalid = true` keeps a crate quiet when it doesn't depend on one of the two binding crates
+# (or on tauri). Tauri's `set_focus` brings a window to the front and can inject an Alt key press.
+disallowed-methods = [
+    { path = "windows::Win32::UI::Input::KeyboardAndMouse::SendInput", reason = "hard rule 1: no input injection", allow-invalid = true },
+    { path = "windows::Win32::UI::Input::KeyboardAndMouse::keybd_event", reason = "hard rule 1: no input injection", allow-invalid = true },
+    { path = "windows::Win32::UI::Input::KeyboardAndMouse::mouse_event", reason = "hard rule 1: no input injection", allow-invalid = true },
+    { path = "windows::Win32::UI::WindowsAndMessaging::SetForegroundWindow", reason = "hard rule 1: never change focus", allow-invalid = true },
+    { path = "windows::Win32::System::Threading::AttachThreadInput", reason = "hard rule 1: never change focus", allow-invalid = true },
+    { path = "windows::Win32::UI::WindowsAndMessaging::SetWindowsHookExA", reason = "hard rule 1: no hooks", allow-invalid = true },
+    { path = "windows::Win32::UI::WindowsAndMessaging::SetWindowsHookExW", reason = "hard rule 1: no hooks", allow-invalid = true },
+    { path = "windows::Win32::System::DataExchange::OpenClipboard", reason = "hard rule 1: no clipboard", allow-invalid = true },
+    { path = "windows::Win32::System::DataExchange::SetClipboardData", reason = "hard rule 1: no clipboard", allow-invalid = true },
+    { path = "windows_sys::Win32::UI::Input::KeyboardAndMouse::SendInput", reason = "hard rule 1: no input injection", allow-invalid = true },
+    { path = "windows_sys::Win32::UI::Input::KeyboardAndMouse::keybd_event", reason = "hard rule 1: no input injection", allow-invalid = true },
+    { path = "windows_sys::Win32::UI::Input::KeyboardAndMouse::mouse_event", reason = "hard rule 1: no input injection", allow-invalid = true },
+    { path = "windows_sys::Win32::UI::WindowsAndMessaging::SetForegroundWindow", reason = "hard rule 1: never change focus", allow-invalid = true },
+    { path = "windows_sys::Win32::System::Threading::AttachThreadInput", reason = "hard rule 1: never change focus", allow-invalid = true },
+    { path = "windows_sys::Win32::UI::WindowsAndMessaging::SetWindowsHookExA", reason = "hard rule 1: no hooks", allow-invalid = true },
+    { path = "windows_sys::Win32::UI::WindowsAndMessaging::SetWindowsHookExW", reason = "hard rule 1: no hooks", allow-invalid = true },
+    { path = "windows_sys::Win32::System::DataExchange::OpenClipboard", reason = "hard rule 1: no clipboard", allow-invalid = true },
+    { path = "windows_sys::Win32::System::DataExchange::SetClipboardData", reason = "hard rule 1: no clipboard", allow-invalid = true },
+    { path = "tauri::WebviewWindow::set_focus", reason = "hard rule 1", allow-invalid = true },
+    { path = "tauri::Window::set_focus", reason = "hard rule 1", allow-invalid = true },
+    { path = "tauri::Webview::set_focus", reason = "hard rule 1", allow-invalid = true },
+]

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "tabs": [
+    {
+      "title": "BUILDREP",
+      "color": null,
+      "panes": 1,
+      "active": true,
+      "zoomed": false,
+      "busy": true,
+      "alert": null
+    },
+    {
+      "title": "dictate",
+      "color": null,
+      "panes": 1,
+      "active": false,
+      "zoomed": false,
+      "busy": true,
+      "alert": null
+    }
+  ],
+  "focused": {
+    "id": 3607772528717,
+    "label": "\udb84\ude76 REVIEW: Check the report export changes",
+    "cwd": "~/code\\inspectionreport2",
+    "git": {
+      "branch": "main",
+      "ahead": 0,
+      "behind": 0,
+      "staged": 0,
+      "modified": 0,
+      "untracked": 0,
+      "conflicted": 0
+    },
+    "running": "omp --restore 'C:\\Users\\user\\.omp\\agent\\sessions\\-code-inspectionreport2\\2026-11-09T21-18-26-811Z_01a1c22d-3bfb-764d-b940-a0b29dac6bd2.jsonl'",
+    "busy": true,
+    "last": null,
+    "exited": null,
+    "error": null,
+    "prompt": true,
+    "selection": null
+  },
+  "panes": [
+    {
+      "id": 3607772528717,
+      "cols": 154,
+      "rows": 47
+    }
+  ],
+  "sessions": [
+    {
+      "name": "Default",
+      "tabs": 2,
+      "current": true
+    }
+  ],
+  "layout": "tiles",
+  "theme": "dark",
+  "theme_dark": "titanium",
+  "theme_light": "light",
+  "font": 13,
+  "ui_font": 13,
+  "font_family": "",
+  "pips": []
+}

@@ -1,0 +1,96 @@
+{
+  "sessions": [
+    {
+      "id": 3569117822977,
+      "name": "Default",
+      "shown": true,
+      "tabs": [
+        {
+          "id": 3633542332467,
+          "number": 1,
+          "name": "BUILDREP",
+          "shown": true,
+          "zoomed": false,
+          "blocks": [
+            {
+              "id": 3607772528717,
+              "title": "󰕥 DOCS: Draft plan for the report export",
+              "cwd": "C:\\Users\\user\\code\\inspectionreport2",
+              "program": "powershell.exe",
+              "args": [
+                "-NoLogo"
+              ],
+              "command": null,
+              "cols": 243,
+              "rows": 63,
+              "exited": null,
+              "keep_open": false,
+              "focused": true,
+              "live": true
+            }
+          ],
+          "splits": {
+            "Leaf": 3607772528717
+          }
+        },
+        {
+          "id": 3607772528732,
+          "number": 2,
+          "name": "CLEAN",
+          "shown": false,
+          "zoomed": false,
+          "blocks": [
+            {
+              "id": 3607772528731,
+              "title": "󰇅 TEMP: Clear old build caches",
+              "cwd": "C:\\Users\\user\\AppData\\Local\\Temp",
+              "program": "powershell.exe",
+              "args": [
+                "-NoLogo"
+              ],
+              "command": null,
+              "cols": 154,
+              "rows": 47,
+              "exited": null,
+              "keep_open": false,
+              "focused": true,
+              "live": true
+            }
+          ],
+          "splits": {
+            "Leaf": 3607772528731
+          }
+        },
+        {
+          "id": 3633542332514,
+          "number": 3,
+          "name": "dictate",
+          "shown": false,
+          "zoomed": false,
+          "blocks": [
+            {
+              "id": 3633542332513,
+              "title": "󰅍 PLAN: Build wake word voice prompt engine",
+              "cwd": "C:\\Users\\user\\code\\voicedictateomp",
+              "program": "powershell.exe",
+              "args": [
+                "-NoLogo"
+              ],
+              "command": null,
+              "cols": 243,
+              "rows": 63,
+              "exited": null,
+              "keep_open": false,
+              "focused": true,
+              "live": true
+            }
+          ],
+          "splits": {
+            "Leaf": 3633542332513
+          }
+        }
+      ]
+    }
+  ],
+  "detached": []
+}

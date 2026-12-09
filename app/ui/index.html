@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Roger Roger</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Roger Roger</h1>
+      <p id="status" class="status" role="status" aria-live="polite">Loading…</p>
+    </header>
+
+    <p id="load-error" class="banner error" role="alert" hidden></p>
+
+    <section id="setup" aria-labelledby="h-setup" hidden>
+      <h2 id="h-setup">Speech models</h2>
+      <p id="setup-text">Roger Roger needs its speech models before it can listen.</p>
+      <button id="models-download" type="button">Download models</button>
+      <progress id="models-progress" max="100" value="0" aria-labelledby="h-setup" hidden></progress>
+      <p id="models-msg" class="hint" role="status" aria-live="polite"></p>
+    </section>
+
+    <form id="form" novalidate>
+      <section aria-labelledby="h-wake">
+        <h2 id="h-wake">Wake word</h2>
+        <label for="wake-phrase">Wake word</label>
+        <input id="wake-phrase" type="text" autocomplete="off" spellcheck="false"
+               aria-describedby="wake-hint" placeholder="hey jarvis">
+        <p id="wake-hint" class="hint">Any word or phrase. Made-up words: spell them the way they sound.</p>
+
+        <label for="sensitivity">Sensitivity</label>
+        <input id="sensitivity" type="range" min="0" max="1" step="0.05"
+               aria-describedby="sensitivity-scale">
+        <div id="sensitivity-scale" class="scale"><span>Fewer false wakes</span><span>Fewer misses</span></div>
+
+        <label for="end-word">End word</label>
+        <input id="end-word" type="text" autocomplete="off" spellcheck="false"
+               aria-describedby="end-word-hint" placeholder="over">
+        <p id="end-word-hint" class="hint">Blank: a command ends when you stop talking. With an end word, listening goes on through pauses until you say it last ("… run the tests, over"), press the push-to-talk key, or choose Stop talking in the tray. Pick something you don't say at the end of sentences.</p>
+
+        <label for="max-utterance">Longest command (seconds)</label>
+        <input id="max-utterance" type="number" min="5" max="300" step="1">
+
+        <label for="follow-up">Listen for an answer after a question (seconds)</label>
+        <input id="follow-up" type="number" min="0" max="30" step="1" aria-describedby="follow-up-hint">
+        <p id="follow-up-hint" class="hint">When a session's question is read out, what you say in the next few seconds is its answer, no wake word needed. Silence: listening goes back to normal. 0 turns this off.</p>
+
+        <label class="check"><input id="barge-in" type="checkbox" aria-describedby="barge-in-hint"> The wake word interrupts spoken replies</label>
+        <p id="barge-in-hint" class="hint">Say the wake word while a reply is read out: the reading stops and your command is heard. Never while the reply itself says the wake word.</p>
+
+        <label class="check"><input id="save-wake-audio" type="checkbox" aria-describedby="save-wake-audio-hint"> Save wake word recordings</label>
+        <p id="save-wake-audio-hint" class="hint">Off: no audio is saved. On: each time the wake word fires, the audio is saved as a WAV file on this PC only, in %LOCALAPPDATA%\rogerroger\history\audio, named after its history entry: the 2 seconds that were checked when the wake word wasn't confirmed, and the 10 seconds before it when it was. Files older than 30 days, and all but the newest 200, are deleted.</p>
+      </section>
+
+      <section aria-labelledby="h-audio">
+        <h2 id="h-audio">Microphone and feedback</h2>
+        <label for="microphone">Microphone</label>
+        <select id="microphone"></select>
+        <label class="check"><input id="tones" type="checkbox"> Sounds</label>
+        <label class="check"><input id="speech" type="checkbox"> Spoken replies</label>
+        <label for="speech-rate">Speech rate (1 is normal)</label>
+        <input id="speech-rate" type="number" min="0.5" max="3" step="0.25">
+        <label for="tts-model">Voice model</label>
+        <select id="tts-model" aria-describedby="tts-hint"></select>
+        <label for="tts-voice">Voice</label>
+        <select id="tts-voice" aria-describedby="tts-hint"></select>
+        <input id="tts-voice-text" type="text" list="tts-voice-options" autocomplete="off" spellcheck="false"
+               aria-label="Voice" aria-describedby="tts-hint" hidden>
+        <datalist id="tts-voice-options"></datalist>
+        <div class="key-row">
+          <button id="tts-download" type="button" class="small" hidden>Download</button>
+          <button id="tts-preview" type="button" class="small">Preview</button>
+        </div>
+        <progress id="tts-progress" max="100" value="0" aria-labelledby="tts-msg" hidden></progress>
+        <p id="tts-msg" class="hint" role="status" aria-live="polite"></p>
+        <p id="tts-hint" class="hint">The voice changes at the next sentence. A model not on this PC yet downloads first and is picked once it is in place. Say "use Zira's voice" or "what voices are there" to change or list them by voice; the tray's Voice menu has them too. Preview says one sentence in the voice shown, even with spoken replies off.</p>
+        <label for="summarize-over">Summarize replies longer than (characters)</label>
+        <input id="summarize-over" type="number" min="0" max="10000" step="50" aria-describedby="summarize-over-hint">
+        <p id="summarize-over-hint" class="hint">"Read that" says a long reply in two sentences first; say "read it all" for the whole reply. The summary comes from the interpreter's model; without it, two of the reply's own sentences are read: the first, then the second or the question it ends with. 0 always reads the whole reply.</p>
+      </section>
+
+      <section aria-labelledby="h-ptt">
+        <h2 id="h-ptt">Push-to-talk</h2>
+        <div class="key-row">
+          <p class="key-text">Key: <kbd id="ptt-key">None</kbd></p>
+          <button id="ptt-set" type="button" class="small" aria-describedby="ptt-hint">Set key</button>
+          <button id="ptt-clear" type="button" class="small">Clear</button>
+        </div>
+        <p id="ptt-msg" class="hint" role="status" aria-live="polite"></p>
+        <label for="ptt-mode">Mode</label>
+        <select id="ptt-mode">
+          <option value="hold">Hold: talk while the key is down</option>
+          <option value="toggle">Toggle: press to start, press again to stop</option>
+        </select>
+        <p id="ptt-hint" class="hint">Pick a key games don't use, like F13 or Ctrl+Alt+Space. While set, other apps don't receive that key.</p>
+      </section>
+
+      <section aria-labelledby="h-omp">
+        <h2 id="h-omp">omp</h2>
+        <h3>Bridge</h3>
+        <ul id="profiles" class="list"><li class="muted">Checking…</li></ul>
+        <p id="bridge-msg" class="hint" role="status"></p>
+        <h3>Sessions</h3>
+        <ul id="sessions" class="list"><li class="muted">Checking…</li></ul>
+        <label class="check"><input id="answer-dialogs" type="checkbox"> Answer questions by voice</label>
+        <label for="announce-questions">Read questions aloud</label>
+        <select id="announce-questions" aria-describedby="announce-hint">
+          <option value="voice">From sessions you're using by voice</option>
+          <option value="always">From every session</option>
+          <option value="never">Never</option>
+        </select>
+        <p id="announce-hint" class="hint">A session is in use by voice while a run you started, steered or answered by voice goes on. Questions and plan reviews from other sessions only play the question sound.</p>
+        <label class="check"><input id="done-sound" type="checkbox"> Sound when a run finishes</label>
+      </section>
+
+      <section aria-labelledby="h-interpreter">
+        <h2 id="h-interpreter">Interpreter</h2>
+        <label class="check"><input id="interpreter-enabled" type="checkbox" aria-describedby="interpreter-hint"> On</label>
+        <p id="interpreter-hint" class="hint">What isn't one of your phrases or a built-in command goes to a hidden omp session that knows what you want and combines its abilities to do it. It sends dictation to the session it's about, shows, scrolls and closes tabs, runs commands, controls omp sessions (modes, slash commands, the text box, queued prompts), Tern's tabs and panes, and any of this app's settings, answers questions, and ignores talk that isn't for it. It reads what it heard and did ("what did you hear", "that was for beta": it takes the prompt out of the wrong session's queue or stops it, and sends it to the right one), learns words speech-to-text mishears ("you misheard inspect report, it's inspectionreport2"), and looks into a session's project, read-only ("what did it change": git status, the diff, recent commits, files; never files that look like secrets). It also sees and works what is open on screen: omp's pickers, lists, panels and questions, Tern's buttons, menus and command palette, and this settings window ("open the model picker in inspectionreport2 and choose the second option"). Ending, wiping, running something, and settings that can stop voice from working happen after you say yes. Its model is omp's interpreter role: in omp, open /models. Off: what you say is a prompt for the last session.</p>
+        <label for="interpreter-speak">Read its replies aloud</label>
+        <select id="interpreter-speak">
+          <option value="answers">When it didn't do anything or something failed</option>
+          <option value="always">Always</option>
+          <option value="never">Never</option>
+        </select>
+        <label class="check"><input id="interpreter-learn" type="checkbox" aria-describedby="learn-hint"> Learn shortcuts</label>
+        <p id="learn-hint" class="hint">Words it handles the same way twice are done at once the next time, without it: showing a named tab, reading or stopping a session, the names you use after "tell", and readings (a setting, the history, a session's queued prompts or its project, said in two sentences). Say "not that" right after one to forget it.</p>
+        <label class="check"><input id="interpreter-memory" type="checkbox" aria-describedby="memory-hint"> Remember things</label>
+        <p id="memory-hint" class="hint">It keeps what it learns about you across conversations, using omp's memory: your names for things, preferences and routines. It can read your other omp memories but only adds to its own.</p>
+        <label class="check"><input id="interpreter-commands" type="checkbox" aria-describedby="commands-hint"> Run commands on this PC (asks yes first)</label>
+        <p id="commands-hint" class="hint">Besides opening programs and games by name ("open league of legends"; during a game it asks first), it can run hidden PowerShell commands for what's outside omp and Tern: "what's my IP address", "how much disk space is left". It always asks "Run a command to …?" first; a long one goes on in the background and you hear when it ends ("stop that command" ends it). Never for this app's own settings: it changes those itself.</p>
+        <label for="interpreter-model">Its model</label>
+        <input id="interpreter-model" type="text" list="model-options" placeholder="omp's interpreter role" aria-describedby="model-hint" autocomplete="off" spellcheck="false">
+        <datalist id="model-options"></datalist>
+        <label for="interpreter-thinking">Its thinking level</label>
+        <select id="interpreter-thinking" aria-describedby="model-hint">
+          <option value="">The model's default</option>
+          <option value="off">Off</option>
+          <option value="minimal">Minimal</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="xhigh">Extra high</option>
+          <option value="max">Max</option>
+        </select>
+        <p id="model-hint" class="hint">Empty: omp's interpreter role (set in omp with /models). Else a model as omp takes it, e.g. anthropic/claude-haiku-4-5; the box offers your quick models, then every model omp can use while an omp session runs. Also in the tray menu (Interpreter model, Thinking). By voice: "use sonnet for yourself", "set your thinking to high"; only the interpreter starts again, after what it's doing.</p>
+        <h3 id="h-quick">Quick models</h3>
+        <ul id="quick-models" class="quick-models" aria-describedby="quick-hint"></ul>
+        <button id="quick-model-add" type="button" class="small">Add model</button>
+        <p id="quick-hint" class="hint">The models the tray's Interpreter model menu offers besides omp's interpreter role, as provider/id. <span id="quick-default">Empty: the newest Opus, Sonnet and Haiku omp can use.</span> By voice: "add gpt five to your quick models".</p>
+      </section>
+
+      <section aria-labelledby="h-models">
+        <h2 id="h-models">Models</h2>
+        <p class="hint">The interpreter uses any model omp can use (add providers and keys in omp: /login or omp's model config).</p>
+        <label for="stt-model">Speech-to-text</label>
+        <select id="stt-model" aria-describedby="stt-model-hint"></select>
+        <p id="stt-privacy" class="hint" role="status" aria-live="polite"></p>
+        <p id="stt-model-hint" class="hint">What turns your commands into text. Parakeet runs on this PC; the wake word check always stays on it. Also in the tray's Speech-to-text menu.</p>
+        <p class="hint">Voices you add here are picked under Microphone and feedback (Voice model), or in the tray's Voice menu.</p>
+
+        <h3 id="h-custom-models">Your models</h3>
+        <ul id="custom-models" class="list custom-models" aria-labelledby="h-custom-models"><li class="muted">Checking…</li></ul>
+        <progress id="custom-progress" max="100" value="0" aria-labelledby="custom-msg" hidden></progress>
+        <p id="custom-msg" class="hint" role="status" aria-live="polite"></p>
+
+        <h3 id="h-add-model">Add model</h3>
+        <div class="add-model" role="group" aria-labelledby="h-add-model">
+          <label for="am-source">Source</label>
+          <select id="am-source">
+            <option value="openai">OpenAI-compatible API</option>
+            <option value="elevenlabs">ElevenLabs</option>
+            <option value="local">Local folder or URL</option>
+          </select>
+          <label for="am-slot">Use it for</label>
+          <select id="am-slot">
+            <option value="tts">Voice (speech output)</option>
+            <option value="stt">Speech-to-text</option>
+          </select>
+          <label for="am-name">Name</label>
+          <input id="am-name" type="text" autocomplete="off" spellcheck="false" maxlength="60" placeholder="Groq Whisper">
+          <label for="am-id">Id</label>
+          <input id="am-id" type="text" autocomplete="off" spellcheck="false" maxlength="48" aria-describedby="am-id-hint">
+          <p id="am-id-hint" class="hint">Made from the name: a-z, 0-9 and -. Its key is saved under it.</p>
+          <div id="am-api">
+            <label for="am-base">Base URL</label>
+            <input id="am-base" type="text" autocomplete="off" spellcheck="false" aria-describedby="am-base-hint">
+            <p id="am-base-hint" class="hint">Empty: the provider's own. Any OpenAI-compatible server works (Groq, LocalAI, Kokoro-FastAPI, speaches…).</p>
+            <label for="am-model">Model</label>
+            <input id="am-model" type="text" list="am-model-options" autocomplete="off" spellcheck="false">
+            <datalist id="am-model-options"></datalist>
+            <div id="am-voice-row">
+              <label for="am-voice">Voice</label>
+              <input id="am-voice" type="text" list="am-voice-options" autocomplete="off" spellcheck="false">
+              <datalist id="am-voice-options"></datalist>
+            </div>
+            <label for="am-key">API key</label>
+            <input id="am-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="am-key-hint">
+            <p id="am-key-hint" class="hint">Saved in Windows Credential Manager, never in the settings file; this window never shows it again.</p>
+            <div class="key-row">
+              <button id="am-lists" type="button" class="small">List its models and voices</button>
+            </div>
+          </div>
+          <div id="am-local" hidden>
+            <label for="am-location">Folder or URL</label>
+            <input id="am-location" type="text" autocomplete="off" spellcheck="false" aria-describedby="am-location-hint"
+                   placeholder="D:\models\sherpa-onnx-whisper-small or https://…/model.tar.bz2">
+            <p id="am-location-hint" class="hint">A sherpa-onnx model folder on this PC, or a link to its .tar.bz2 archive (downloaded into the app's models folder). It is checked in the background before it is used.</p>
+          </div>
+          <p id="am-privacy" class="hint"></p>
+          <div class="key-row">
+            <button id="am-add" type="button" class="small">Add</button>
+          </div>
+          <p id="am-msg" class="hint" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-phrases">
+        <h2 id="h-phrases">Your phrases</h2>
+        <p id="phrases-hint" class="hint">Say one after the wake word and it happens at once, without the interpreter. Write the action the way you'd say it: "stop", "tab 2", "scroll up", "close tab 3", "read that", "read it all", "send the suggestion", "what's the suggestion", "roll call", "switch the model to sonnet", "set thinking to high", "think harder", "what model", "tell inspectionreport2 run the tests", "go to sleep", "repeat that", "speak faster", "turn off tones". What is open in omp on screen: "what's on screen", "down", "up 3", "next page", "pick sonnet", "pick 2", "search for luna", "enter", "escape" ("in inspectionreport2, pick 2" for another session). Tern's window: "what can I press in Tern", "press split right", "open the view menu", "close the menu", "palette split". This window: "open settings", "open settings at Tern", "close settings". Choosing or pressing what ends, deletes or runs something asks you to say yes; a question or approval open in a session is answered as before. Any other action is sent as a prompt.</p>
+        <div class="phrase-head" aria-hidden="true"><span>When I say</span><span>Do</span></div>
+        <ul id="phrases" class="phrases" aria-describedby="phrases-hint"></ul>
+        <button id="phrase-add" type="button" class="small">Add phrase</button>
+        <h3 id="h-replacements">Misheard words</h3>
+        <p id="replacements-hint" class="hint">When speech-to-text keeps hearing a word wrong, write what it hears and what you mean: it is fixed in everything you say from the next command on (whole words, any case). Saying "you misheard inspect report, it's inspectionreport2" adds one too.</p>
+        <div class="phrase-head" aria-hidden="true"><span>Heard</span><span>Means</span></div>
+        <ul id="replacements" class="phrases" aria-describedby="replacements-hint"></ul>
+        <button id="replacement-add" type="button" class="small">Add correction</button>
+        <h3 id="h-learned">Learned shortcuts</h3>
+        <ul id="learned" class="list" aria-labelledby="h-learned"><li class="muted">Checking…</li></ul>
+        <button id="learned-forget-all" type="button" class="small" hidden>Forget all</button>
+      </section>
+
+      <section aria-labelledby="h-tern">
+        <h2 id="h-tern">Tern</h2>
+        <label class="check"><input id="tern-enabled" type="checkbox"> Enabled</label>
+        <label class="check"><input id="tern-confirm" type="checkbox"> Ask before running commands</label>
+      </section>
+
+      <section aria-labelledby="h-app">
+        <h2 id="h-app">App</h2>
+        <label class="check"><input id="start-at-login" type="checkbox"> Start at login</label>
+      </section>
+
+      <div class="actions">
+        <button id="save" type="submit">Save</button>
+        <p id="save-msg" class="save-msg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section aria-labelledby="h-recent">
+      <h2 id="h-recent">Recent</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Time</th><th scope="col">Heard</th><th scope="col">Went to</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody id="recent"><tr><td colspan="4" class="muted">Nothing yet.</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
